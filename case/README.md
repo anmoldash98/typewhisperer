@@ -4,7 +4,7 @@ A sloped, screwless case for the Typewhisperer reference build. It holds a Raspb
 
 ![A finished build with the ring lit green](images/photo.jpg)
 
-*A finished build. Background replaced and photo retouched.*
+*Photos on this page show a finished build. Backgrounds were replaced and the photos were retouched.*
 
 About 112 x 136 x 74 mm. The power button and trim ring stick out slightly.
 
@@ -21,7 +21,11 @@ About 112 x 136 x 74 mm. The power button and trim ring stick out slightly.
 
 Measure your microphone and ring before printing. Boards sold under the same name vary.
 
-![Render of the assembled case](images/assembled.png)
+| Front | USB and Ethernet side |
+|---|---|
+| ![Front](images/photo-front.jpg) | ![USB and Ethernet side](images/photo-ports.jpg) |
+| **Back: USB-C power, HDMI and vents** | **Base: microSD opening and air intake** |
+| ![Back](images/photo-back.jpg) | ![Base](images/photo-base.jpg) |
 
 ## Print
 
@@ -62,7 +66,7 @@ If the ring holder or the base feels loose, a few dabs of hot glue hold it. Keep
 
 ## Status
 
-One case has been built from this design. Two parts were revised afterwards and have not been confirmed on a real build yet: the sloped groove in the ring holder, which stops the print from sagging, and the push-in power button, whose length was estimated. Fits depend on your printer, so try the small parts first.
+One case has been built from this design. The sloped groove in the ring holder was added afterwards to stop the print from sagging, and that version has not been printed yet. The push-in power button is fitted in the photos, but its length was estimated, so check that it presses and releases the Pi's button. Fits depend on your printer, so try the small parts first.
 
 ## Change the design
 
