@@ -2,7 +2,9 @@
 
 A sloped, screwless case for the Typewhisperer reference build. It holds a Raspberry Pi 5, a 16-pixel LED ring, three key switches and an INMP441 microphone. All sizes are in millimeters.
 
-![Assembled case](images/assembled.png)
+![A finished build with the ring lit green](images/photo.jpg)
+
+*A finished build. Background replaced and photo retouched.*
 
 About 112 x 136 x 74 mm. The power button and trim ring stick out slightly.
 
@@ -18,6 +20,8 @@ About 112 x 136 x 74 mm. The power button and trim ring stick out slightly.
 | 4 stick-on rubber feet (optional) | Up to 10 mm |
 
 Measure your microphone and ring before printing. Boards sold under the same name vary.
+
+![Render of the assembled case](images/assembled.png)
 
 ## Print
 
