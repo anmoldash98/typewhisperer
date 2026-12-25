@@ -66,7 +66,7 @@ If the ring holder or the base feels loose, a few dabs of hot glue hold it. Keep
 
 ## Status
 
-One case has been built from this design. The sloped groove in the ring holder was added afterwards to stop the print from sagging, and that version has not been printed yet. The push-in power button is fitted in the photos, but its length was estimated, so check that it presses and releases the Pi's button. Fits depend on your printer, so try the small parts first.
+One case has been built from this design. The sloped groove in the ring holder was added afterwards to stop the print from sagging, and that version has not been printed yet. Fits depend on your printer, so try the small parts first.
 
 ## Change the design
 

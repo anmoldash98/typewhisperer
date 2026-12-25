@@ -1,7 +1,7 @@
 partdown 2
 part "Snap-in ring holder" {
   material "PETG"
-  color "#1b1b1d"
+  color "#d8232a"
   made by print(walls: 3, infill: 100)
 
   // Six springy tabs, 0.8 mm thick, that click under the 2.4 mm deck.
