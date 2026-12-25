@@ -1,0 +1,30 @@
+partdown 2
+part "Raspberry Pi 5" {
+  // rough: simplified stand-in; board outline and holes are standard, heights are estimates.
+  material "Circuit board" (density: 0.00185 g/mm3)
+  color "#2f8f5b"
+  bought
+  sketch plan on xy(7) { outline = rect(85, 56, center: [-6.3, 36], corner: 3) - repeat(circle(d: 2.7), at: [[32.7, 11.5], [32.7, 60.5], [-25.3, 11.5], [-25.3, 60.5]]) }
+  board = extrude(plan, 1.6)
+  // USB 2, USB 3 and Ethernet at their published distances from the USB-C edge.
+  sketch usb_plan on board.top { stack = repeat(rect(21, 15), at: [[-41, 17], [-41, 34.9]]) }
+  usb = extrude(usb_plan, 16)
+  sketch lan_plan on board.top { jack = rect(21, 16, center: [-41, 53.8]) }
+  lan = extrude(lan_plan, 13.5)
+  // microSD card, under the board at the other end.
+  sketch card_plan on xy(7) { card = rect(12, 11, center: [32.4, 36]) }
+  card = extrude(card_plan, 1.2, down: true)
+  // Active cooler, as its 63.5 x 42.5 x 13.7 mm envelope above the board.
+  sketch cooler_plan on board.top { c = rect(63.5, 42.5, center: [1.7, 39.5]) }
+  sink = extrude(cooler_plan, 13.7)
+  sketch head_plan on board.top { gpio = rect(51, 5, center: [4, 11.5]) }
+  header = extrude(head_plan, 8.5)
+  sketch usbc_plan on board.top { c = rect(9, 7.5, center: [25, 61.7]) }
+  usbc = extrude(usbc_plan, 3.2)
+  sketch hdmi_plan on board.top { h = repeat(rect(6.5, 7.5), at: [[10.4, 61.7], [-3, 61.7]]) }
+  hdmi = extrude(hdmi_plan, 3)
+  sketch button_plan on board.top { b = rect(2.5, 4, center: [35.2, 46.5]) }
+  button = extrude(button_plan, 3)
+  color sink.end "#777b80"
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

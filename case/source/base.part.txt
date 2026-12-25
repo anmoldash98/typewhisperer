@@ -1,0 +1,39 @@
+partdown 2
+part "Base plate" {
+  material "PETG"
+  color "#f2f2f0"
+  made by print(walls: 3, infill: 20)
+
+  sketch plan on xy { outline = rect(112, 136, corner: 16) }
+  plate = extrude(plan, 3)
+  // Lifts the Pi 4 mm so air and solder joints clear.
+  sketch boss_plan on plate.top { bosses = repeat(circle(d: 6), at: [[32.7, 11.5], [32.7, 60.5], [-25.3, 11.5], [-25.3, 60.5]]) }
+  standoffs = extrude(boss_plan, 4)
+  // Pegs through the Pi's mounting holes, instead of screws.
+  sketch peg_plan on xy(7) { pegs = repeat(circle(d: 2.4), at: [[32.7, 11.5], [32.7, 60.5], [-25.3, 11.5], [-25.3, 60.5]]) }
+  pegs = extrude(peg_plan, 1.6)
+  // Air intake under the Pi.
+  sketch vent_plan on xy { slots = repeat(rect(3, 30, corner: 1.4), at: [[-18, 36], [-11, 36], [-4, 36], [3, 36], [10, 36], [17, 36]]) }
+  vents = cut(vent_plan)
+  // Finger opening to pull the microSD card out from underneath.
+  sketch card_plan on xy { slot = rect(16, 17, corner: 4, center: [43, 33.5]) }
+  card_slot = cut(card_plan)
+  // Rim that sits inside the shell, with six snap bumps.
+  sketch rim_plan on plate.top { rim = rect(106.8, 130.8, corner: 13.4) - rect(103.6, 127.6, corner: 11.8) }
+  rim = extrude(rim_plan, 3.5)
+  sketch ends_plan on xy(4.5) { b = repeat(rect(8, 0.8), at: [[-30, -65.6], [30, -65.6], [-30, 65.6], [32, 65.6]]) }
+  end_bumps = extrude(ends_plan, 1.2)
+  sketch sides_plan on xy(4.5) { b = repeat(rect(0.8, 8), at: [[-53.6, -30], [53.6, -30]]) }
+  side_bumps = extrude(sides_plan, 1.2)
+
+  // Recesses for stick-on rubber feet, which lift the air intake off the desk.
+  feet = hole(plate.bottom, at: [[-36, -56, 0], [36, -56, 0], [36, 56, 0], [-36, 56, 0]], d: 10.5, depth: 0.6)
+
+  // Cradle that holds up the inner end of the power button rod.
+  sketch rest_plan on plate.top { rest = rect(3, 9, center: [42, 46.5]) }
+  rest = extrude(rest_plan, 7.5)
+  sketch slot_plan on xy(10.5) { slot = rect(3.4, 5.6, center: [42, 46.5]) }
+  rest_slot = cut(slot_plan, depth: 2.9)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

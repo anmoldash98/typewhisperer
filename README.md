@@ -10,6 +10,8 @@ The web dashboard lets you switch paired devices, edit replacements, add vocabul
 
 The reference build uses Raspberry Pi OS Lite 64-bit, a Pi 5 with Bluetooth, an INMP441 microphone, three momentary switches, and a 16-pixel WS2812B ring. [Standalone controls](#standalone-controls) lists BCM signal assignments. This is a software project, not a complete electrical schematic. Disconnect power before wiring.
 
+A [3D-printed case](case/README.md) for this build is included, with print files and assembly steps.
+
 1. Set up a Pi named `typewhisperer` with Wi-Fi and SSH public-key access. Use a regular account with audio, GPIO, SPI and Bluetooth access. Verify the SSH host key before using the Mac launchers.
 2. On the Pi, install dependencies, clone the project and download the model. The virtual environment uses the OS GPIO and SPI bindings.
 

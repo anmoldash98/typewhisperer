@@ -1,0 +1,19 @@
+partdown 2
+part "Push-in power button" {
+  material "PETG"
+  color "#d8232a"
+  made by print(walls: 4, infill: 100)
+
+  // Drawn from above and printed lying flat. Pushes in through the case wall from outside.
+  // A center bar, with a springy arm on each side that opens up behind the wall.
+  sketch shaft_plan on xy(7.7) { shaft = polygon([[36.7, 44.9], [38.7, 44], [44, 44], [49, 44], [52.4, 43.2], [53.1, 43.2], [53.1, 45], [44.5, 45], [44.5, 45.6], [53.7, 45.6], [53.7, 44], [57.6, 44], [57.6, 49], [53.7, 49], [53.7, 47.4], [44.5, 47.4], [44.5, 48], [53.1, 48], [53.1, 49.8], [52.4, 49.8], [49, 49], [44, 49], [38.7, 49], [36.7, 48.1]]) }
+  shaft = extrude(shaft_plan, 5)
+  // Finger pad outside the case. It also stops you pressing the Pi's button too hard.
+  sketch pad_plan on xy(7.7) { pad = rect(2.2, 8, corner: 0.8, center: [58.7, 46.5]) }
+  pad = extrude(pad_plan, 6)
+  // Ramp under the tip, so it slides up onto the rest inside.
+  sketch ramp_plan on xz(-46.5) { r = polygon([[36, 7], [38, 7], [37.4, 7.7], [36.7, 8.4], [36, 8.4]]) }
+  ramp = cut(ramp_plan, depth: 4, both: true)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

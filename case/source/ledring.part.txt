@@ -1,0 +1,11 @@
+partdown 2
+part "LED ring, 16" {
+  material "Circuit board" (density: 0.00185 g/mm3)
+  color "#3ddc84"
+  bought
+  sketch plan on xy(-1.8) { ring = circle(d: 43.6) - circle(d: 31.8) }
+  board = extrude(plan, 1.6)
+  sketch led_plan on board.top { leds = spin(rect(5, 5, center: [18.85, 0]), count: 16) }
+  leds = extrude(led_plan, 1.4)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

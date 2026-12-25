@@ -1,0 +1,11 @@
+partdown 2
+part "Microphone board" {
+  material "Circuit board" (density: 0.00185 g/mm3)
+  color "#7a5cc0"
+  bought
+  sketch plan on xy(-24) { disc = circle(d: 14, center: [-2.8, 9.2]) - circle(d: 1.5, center: [-2.8, 9.2]) - rect(2, 2.3, center: [-9.9, 9.2]) - rect(2, 2.3, center: [4.3, 9.2]) }
+  board = extrude(plan, 1.6, down: true)
+  sketch plug_plan on xy(-25.6) { plugs = rect(2.55, 7.6, center: [0.375, 9.2]) + rect(2.55, 7.6, center: [-5.975, 9.2]) }
+  plugs = extrude(plug_plan, 16, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 2
+assembly "Dictation puck" {
+  use shell = part("shell.part")
+  use base = part("base.part")
+  use label = part("label.part")
+  use lens = part("lens.part")
+  use pin = part("button.part")
+  use rpi = part("rpi.part")
+  use ring = part("ledring.part")
+  use mic = part("mic.part")
+  use clip = part("clip.part")
+  use keys = part("key.part", copies: 3)
+
+  joint on_base = fixed(shell.origin, base.origin, same_way: true)
+  joint name_fit = fixed(shell.origin, label.origin, same_way: true)
+  joint rpi_mount = fixed(shell.origin, rpi.origin, same_way: true)
+  joint lens_fit = fixed(shell.lens_seat, lens.top, same_way: true)
+  joint pin_fit = fixed(shell.origin, pin.origin, same_way: true)
+  joint ring_fit = fixed(shell.lens_seat, ring.top, same_way: true)
+  joint mic_fit = fixed(shell.clip_seat, mic.top, same_way: true)
+  joint clip_fit = fixed(shell.clip_seat, clip.top, same_way: true)
+  joint key_1 = fixed(shell.key_a, keys[0].seat, same_way: true)
+  joint key_2 = fixed(shell.key_b, keys[1].seat, same_way: true)
+  joint key_3 = fixed(shell.key_c, keys[2].seat, same_way: true)
+}

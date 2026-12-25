@@ -1,0 +1,14 @@
+partdown 2
+part "Switch and keycap" {
+  material "ABS"
+  color "#dbe8ee"
+  bought
+  sketch low_plan on xy { s = rect(13.9, 13.9) }
+  lower = extrude(low_plan, 5, down: true)
+  sketch up_plan on xy { s = rect(15.6, 15.6, corner: 1) }
+  upper = extrude(up_plan, 6.6)
+  sketch cap_low on xy(6.6) { s = rect(18, 18, corner: 2) }
+  sketch cap_high on xy(14) { s = rect(13, 13.5, corner: 3) }
+  cap = loft([cap_low, cap_high])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

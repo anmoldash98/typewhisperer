@@ -1,0 +1,37 @@
+partdown 2
+part "Snap-in ring holder" {
+  material "PETG"
+  color "#1b1b1d"
+  made by print(walls: 3, infill: 100)
+
+  // Six springy tabs, 0.8 mm thick, that click under the 2.4 mm deck.
+  sketch tab_profile on xz { p = polygon([[23, 0.4], [23.8, 0.4], [23.8, -1.8], [24.4, -4.2], [24.4, -4.5], [23.6, -6.2], [23, -6.2]]) }
+  tab_ring = revolve(tab_profile, axis: y)
+  sketch between_plan on xy(1) { r = circle(d: 60) - circle(d: 36) - polygon([[15.231, 13.565], [19.444, 19.156], [13.054, 23.970], [8.842, 18.380]]) - polygon([[-8.842, 18.380], [-13.054, 23.970], [-19.444, 19.156], [-15.231, 13.565]]) - polygon([[-17.426, 10.599], [-24.004, 12.993], [-26.740, 5.476], [-20.162, 3.082]]) - polygon([[-14.748, -14.089], [-18.763, -19.823], [-12.210, -24.411], [-8.195, -18.677]]) - polygon([[1.313, -20.354], [3.124, -27.115], [10.852, -25.045], [9.040, -18.283]]) - polygon([[16.436, -12.078], [22.780, -15.036], [26.161, -7.785], [19.817, -4.827]]) }
+  between = cut(between_plan, depth: 9)
+  // Body that drops through the 48 mm opening, with room for the tabs to flex inward.
+  sketch body_plan on xy(0.6) { disc = circle(d: 47.7) - (polygon([[14.867, 12.086], [19.321, 17.996], [11.973, 23.533], [7.520, 17.623]]) + polygon([[-7.520, 17.623], [-11.973, 23.533], [-19.321, 17.996], [-14.867, 12.086]]) + polygon([[-15.905, 10.684], [-22.859, 13.215], [-26.005, 4.570], [-19.052, 2.039]]) + polygon([[-14.437, -12.598], [-18.681, -18.660], [-11.145, -23.936], [-6.900, -17.875]]) + polygon([[0.371, -19.157], [2.286, -26.305], [11.173, -23.924], [9.257, -16.776]]) + polygon([[14.913, -12.030], [21.620, -15.157], [25.508, -6.819], [18.801, -3.692]])) }
+  drum = extrude(body_plan, 7.2, down: true)
+  // Trim ring that rests on the outside of the case.
+  sketch trim_plan on xy { disc = circle(d: 52) }
+  trim = extrude(trim_plan, 1.2)
+  // Open seat for the LED ring. The floor is a 45 degree valley, so it prints with nothing hanging in air.
+  sketch seat_profile on xz { p = polygon([[15.3, 1.4], [22.4, 1.4], [22.4, -1.2], [18.85, -4.75], [15.3, -1.2]]) }
+  seat = cut(seat_profile, axis: y)
+  // Peg that the mic clip pushes onto.
+  sketch peg_plan on xy(-6) { ring = circle(d: 5.9) }
+  peg = extrude(peg_plan, 8, down: true)
+  sketch port_plan on xy(1.2) { port = circle(d: 1.8) }
+  sound_port = cut(port_plan)
+  // Wide openings under the three solder joints, hidden by the ring.
+  sketch pin_1_plan on xy(1.2) { hole = polygon([[4.50, 15.60], [4.50, 22.10], [-4.50, 22.10], [-4.50, 15.60]]) }
+  pin_1 = cut(pin_1_plan)
+  sketch pin_2_plan on xy(1.2) { hole = polygon([[16.24, -0.03], [22.48, 1.77], [20.00, 10.42], [13.76, 8.63]]) }
+  pin_2 = cut(pin_2_plan)
+  sketch pin_3_plan on xy(1.2) { hole = polygon([[-16.24, 0.03], [-22.48, -1.77], [-20.00, -10.42], [-13.76, -8.63]]) }
+  pin_3 = cut(pin_3_plan)
+
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(trim.end, at: [0, 0])
+}
