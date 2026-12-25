@@ -1,0 +1,14 @@
+[Unit]
+Description=Typewhisperer Bluetooth keyboard
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/typewhisperer
+ExecStart=%h/dictation-venv/bin/python -u ble_keyboard.py
+Restart=always
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

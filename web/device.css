@@ -1,0 +1,38 @@
+.deviceGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+.deviceGrid .card,.login .card{padding:24px;min-width:0}
+.deviceGrid .card+.card{margin-top:18px}
+.deviceGrid p,.login p,.login small{color:var(--sub);line-height:1.6}
+.deviceGrid h2,.login h1{margin:0}
+#selectedName,#phoneNote,.peer strong{overflow-wrap:anywhere}
+#btState{color:#d1e6db}
+#peers{margin:18px 0}
+.peer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+.peer button,.peer span{flex-shrink:0}
+#power,#deviceError,.login #error{color:#9f3022}
+#power{border-color:#e7bdb5;background:#fff7f3}
+#otp,.login input{display:block;font-size:22px;letter-spacing:.12em;border-radius:12px;background:var(--soft);padding:12px;margin:14px 0;width:100%;font-variant-numeric:tabular-nums}
+.login{max-width:430px;margin:8vh auto}
+.login .brand{margin-bottom:24px}
+.login button{width:100%;margin-bottom:20px}
+#deviceView .buttons{flex-wrap:wrap}
+@media(max-width:850px){
+ .deviceGrid{grid-template-columns:1fr}
+ .top{height:auto;flex-wrap:wrap;gap:10px;padding:12px 0}
+ .top nav{order:3;display:flex;width:100%}
+ .top nav button{flex:1;padding:9px 3px;justify-content:center;font-size:13px}
+ .deviceGrid .card{padding:18px}
+ #deviceView button{min-height:44px}
+}
+.deviceGrid .card,.login .card{min-height:0}
+
+.peer{flex-wrap:wrap;gap:8px}
+.peer strong{flex:1 1 135px}
+.peer .forget{color:#9f3022;border-color:transparent;background:transparent}
+.peer .forget:hover{background:#fff2ec}
+
+
+#pairNote{font-weight:600;color:var(--ink)}
+.remember{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-weight:600}
+.remember input[type=checkbox]{width:21px;height:21px;padding:0;margin:0;accent-color:var(--ink)}
+#useKey{margin:20px 0 0}
+#accessCard small{color:var(--sub);line-height:1.5}

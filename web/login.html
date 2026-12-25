@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Typewhisperer</title><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/device.css"><script defer src="/passkey.js"></script><script defer src="/login.js"></script></head>
+<body><main class="wrap login"><div class="brand"><span class="logo"><b></b><b></b><b></b><b></b><b></b></span>Typewhisperer</div>
+<p id="checking" role="status">Checking saved sign-in…</p><form hidden class="card"><h1>Connect this iPhone</h1><div id="renewOption" hidden><label class="remember"><input type="checkbox" id="remember">Remember this iPhone</label>
+<small>Renew access as you use the dashboard. Otherwise sign in again after 30 days.</small></div>
+<button type="button" hidden id="useKey" class="solid">Sign in with a passkey</button>
+<p>For a one-time code on your Mac, open the Typewhisperer dashboard and choose Device → Connect iPhone. Enter the 10-digit code below.</p>
+<label for="code">One-time code</label><input type="text" id="code" maxlength="10" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{10}" required>
+<button type="submit">Sign in with code</button><p role="alert" id="error"></p>
+<small>Only sign in on your own phone. This browser can control the microphone, read reviews, type and shut down the Pi until access expires or is revoked.</small></form></main></body></html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typewhisperer</title>
+<link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script>
+<link rel="stylesheet" href="/review.css"><script defer src="/review.js"></script>
+<link rel="stylesheet" href="/device.css"><script defer src="/passkey.js"></script><script defer src="/device.js"></script>
+<link rel="stylesheet" href="/vocabulary.css"><script defer src="/vocabulary.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><span class="logo" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>Typewhisperer</div>
+<nav><button id="studioTab" aria-pressed="true">Dictation</button><button id="accuracyTab" aria-pressed="false">Accuracy<span id="liveDot" hidden>On</span></button><button id="deviceTab" aria-pressed="false">Device</button></nav>
+<div id="connection"><i></i><span id="link">Connecting…</span></div></div></header>
+<main class="wrap">
+<div id="studioView">
+<section class="recorder" aria-label="Recorder">
+<div class="device"><div class="over"><span data-icon="mic"></span><span id="micLabel">Microphone</span></div><div id="timer">00:00</div><div id="status" role="status">Connecting…</div></div>
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="controls"><button id="record" disabled><span data-icon="mic"></span><span id="recLabel">Record</span></button><button id="discard" hidden>Discard</button></div>
+</section>
+<div id="notice" role="alert" hidden></div>
+<div class="columns">
+<section class="card transcript">
+<div class="title"><h1>Transcript</h1><button id="clear" class="icon" title="Clear transcript" aria-label="Clear transcript" disabled data-icon="trash"></button></div>
+<div class="transcriptOptions"><div class="tabs"><button id="corrected" aria-pressed="true">Corrected</button><button id="original" aria-pressed="false">Original</button></div>
+<label id="fillerOption" hidden><input id="fillers" role="switch" type="checkbox" disabled><span>Remove “um” and “uh”</span></label></div>
+<div id="autoOption" hidden>
+<label><input id="autocorrect" type="checkbox" role="switch" aria-describedby="autoHint" disabled>Live Autocorrect</label>
+<small id="autoHint">Uses Backspace to revise up to eight recent words (64 Backspaces maximum) during button dictation. Keep the cursor in place until the ring turns green.</small>
+</div>
+<div class="writing">
+<textarea id="text" aria-label="Transcript" autocomplete="off" spellcheck="false" placeholder="Your words will appear here…"></textarea>
+<div class="selection"><button id="learn" hidden><span data-icon="plus"></span>Add selection to dictionary</button><span id="tip">Select a phrase to teach the dictionary.</span></div>
+</div>
+<div class="actions"><span id="metrics">0 words</span><div class="buttons"><button id="copy" disabled><span data-icon="copy"></span>Copy</button><button class="solid" id="type" disabled><span data-icon="bluetooth"></span><span id="typeLabel">Type in 5s</span></button></div></div>
+</section>
+<section class="card dictionary">
+<div class="title"><h2>Dictionary <span id="count">0</span></h2><button id="add" class="soft"><span data-icon="plus"></span>Add</button></div>
+<p>Automatically replace words or phrases after transcription.</p>
+<label class="search"><span data-icon="search"></span><input type="search" id="query" autocomplete="off" placeholder="Search dictionary" aria-label="Search dictionary"></label>
+<div class="row headings"><span>Heard</span><span></span><span>Replace with</span></div>
+<div id="entries"></div>
+<div id="ruleHint">Whole words · Matches any capitalization</div>
+</section>
+<section class="card" id="vocabCard" hidden aria-labelledby="vocabHeading">
+ <div class="title"><h2 id="vocabHeading">Personal Vocabulary</h2>
+ <label class="vocabSwitch"><input type="checkbox" role="switch" id="vocabOn" aria-label="Use personal vocabulary"><span id="vocabOnLabel">On</span></label></div>
+ <p>Help the recognizer hear names and technical terms. Adding “auth” still lets you say “turn off the lights.”</p>
+ <div class="vocabTools">
+  <button id="newTerm" class="solid"><span data-icon="plus"></span>Add term</button>
+  <label>Boost <select id="boost"><option value="low">Low</option><option value="medium">Medium</option><option value="strong">Strong</option></select></label>
+ </div>
+ <div id="vocabTerms"></div>
+ <small id="vocabNote" role="status"></small>
+</section>
+</div>
+</div>
+<section id="accuracy" hidden aria-label="Personal accuracy">
+<div class="session">
+<div><div class="over">Personal benchmark</div><h1 id="headline">Capture is off</h1>
+<div id="summary">Keep completed takes temporarily to review your accuracy.</div></div>
+<div class="startControls"><button id="capture" disabled>Start session</button>
+<span id="capacity"></span></div>
+</div>
+<div id="reviewWarning" role="alert" hidden></div>
+<div class="numbers">
+<div><span>Takes reviewed</span><strong id="reviewed">0 / 0</strong></div>
+<div><span>Words checked</span><strong id="wordTotal">0</strong></div>
+<div><span>Raw word error rate</span><strong id="rawScore">—</strong></div>
+<div><span>After cleanup</span><strong id="finalScore">—</strong></div>
+</div>
+<div class="reviewColumns">
+<section class="card queue">
+<div class="title"><h2>Recordings</h2><button id="erase" class="icon" disabled>Delete all</button></div>
+<div class="filter"><input id="filterText" type="search" aria-label="Search recordings" placeholder="Search takes" autocomplete="off">
+<select id="filterStatus" aria-label="Review status"><option value="all">All takes</option><option value="open">Unreviewed</option><option value="issues">With errors</option><option value="done">Reviewed</option></select></div>
+<div id="clips"></div>
+</section>
+<section class="card review">
+<div id="empty"><div class="logo" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><h2>Review your dictation</h2>
+<p>Start a session, then dictate with the buttons or the web recorder. Pick a take to listen, correct the words and compare the original and cleaned text.</p></div>
+<div id="detail" hidden>
+<div class="title"><h2 id="clipTitle">Review take</h2><button id="deleteTake" class="icon" title="Delete recording" aria-label="Delete recording" data-icon="trash"></button></div>
+<p id="clipStats"></p>
+<button id="listen" class="soft">Play recording</button>
+<audio id="player" hidden controls preload="none" controlslist="nodownload"></audio>
+<h3>Original recognition</h3><div id="heard"></div>
+<h3>After cleanup at capture</h3><div id="delivered"></div>
+<label for="reference">What you actually said</label>
+<textarea id="reference" rows="3" autocomplete="off" spellcheck="false" maxlength="5000"></textarea>
+<div class="title reviewActions"><button id="resetReview" class="icon">Undo review</button><div class="buttons"><button id="nextTake">Next unreviewed</button><button class="solid" id="saveReview">Mark correct</button></div></div>
+<p id="scoreLine" role="status"></p>
+<div id="changes"></div>
+</div>
+</section>
+</div>
+<div class="card mistakes"><h2>Corrections to consider</h2><p id="commonHint">Review takes to find phrases you often correct. Nothing is added automatically.</p><div id="common"></div></div>
+<details><summary>How scoring and storage work</summary>
+<p>Only reviewed takes count. Word error rate is the total number of added, missing and replaced words divided by the words you confirmed. Lower is better. Scoring ignores capitalization and punctuation. Changes in the destination app aren’t visible here.</p>
+<p>Raw and corrected text are snapshots. New dictionary rules apply to future takes. Reviews and audio expire 24 hours after each take or when the Pi or service restarts. At 500 takes or 256 MiB, the oldest takes drop out first. Dictionary entries persist separately.</p>
+</details>
+</section>
+<dialog id="consent" aria-labelledby="consentTitle">
+<h2 id="consentTitle">Save dictations for review?</h2>
+<p>While this is on, completed button and web dictations include audio and transcripts in the Pi’s memory. Closing the browser won’t stop capture. Stop here any time.</p>
+<p>Each take expires after 24 hours or sooner on restart or when space runs out. Listening streams audio to this browser over the encrypted connection. Only capture speech you’re allowed to retain.</p>
+<label for="hours">Capture for</label><select id="hours"><option value="1">1 hour</option><option value="4">4 hours</option><option value="10">10 hours · Workday</option></select>
+<div class="buttons"><button id="noCapture">Cancel</button><button class="solid" id="yesCapture">Start session</button></div>
+</dialog>
+<section id="deviceView" hidden>
+ <div class="session"><div><div class="over">Bluetooth keyboard</div><h1 id="selectedName">Checking device…</h1><div id="btState" role="status"></div></div></div>
+ <p id="deviceError" role="alert"></p>
+ <div class="deviceGrid">
+  <section class="card"><h2>Keyboard destination</h2>
+   <p>Select a device to disconnect the previous one automatically. If the ring keeps pulsing, connect to <strong id="keyboardName">Type Whisper Keyboard</strong> in the selected device’s Bluetooth settings. Wait for steady green before dictating.</p>
+   <div id="peers"></div>
+   <button id="pair">Pair a device</button>
+   <p id="pairNote" role="status"></p>
+  </section>
+  <div>
+   <section class="card" id="phoneCard" hidden><h2>iPhone access</h2>
+    <p id="phoneNote"></p><div class="buttons"><button id="issue" class="solid">Connect iPhone</button><button id="revoke">Revoke access</button></div>
+    <output id="otp" hidden></output>
+   </section>
+   <section class="card" id="accessCard" hidden><h2>iPhone access</h2>
+    <label class="remember"><input type="checkbox" id="rememberPhone" disabled>Remember this iPhone</label>
+    <small>Renew access while you use the dashboard. Access expires after 30 days of inactivity. Turn off for a fixed 30-day sign-in.</small>
+    <p id="accessNote" role="status">Checking passkey…</p>
+    <button id="createKey" hidden class="solid">Set up Face ID passkey</button>
+   </section>
+   <section class="card"><h2>Power</h2>
+    <p id="powerNote">Shut down before unplugging. Temporary reviews and RETYPE memory will be cleared. Saved dictionary entries stay.</p>
+    <button id="power" disabled>Power off Pi</button>
+   </section>
+  </div>
+ </div>
+</section>
+<footer><span data-icon="lock"></span><span id="privacy">Local processing · Review capture off</span></footer>
+</main>
+<dialog id="termDialog" aria-labelledby="termTitle">
+<form id="termForm" autocomplete="off">
+ <h2 id="termTitle">Add to vocabulary</h2>
+ <label>Word or short phrase<input id="term" maxlength="64" required placeholder="e.g. Kubernetes" autocapitalize="none" spellcheck="false"></label>
+ <p>Use up to six words. Changes apply to future recordings.</p>
+ <p id="termError" role="alert"></p>
+ <div class="buttons"><button type="button" id="deleteTerm">Remove</button><button type="button" id="cancelTerm">Cancel</button><button id="saveTerm" class="solid">Save</button></div>
+</form></dialog>
+<dialog id="editor">
+<form id="form" autocomplete="off">
+<div class="title"><h2 id="editorTitle">Add correction</h2><button type="button" id="close" aria-label="Close" class="icon" data-icon="x"></button></div>
+<label>Heard<input id="source" required maxlength="120" placeholder="clawed"></label>
+<label>Replace with<input id="target" required maxlength="120" placeholder="Claude"></label>
+<p id="formError" role="alert"></p>
+<div class="buttons"><button id="remove" type="button">Delete</button><button id="cancel" type="button">Cancel</button><button type="submit" class="solid" id="save">Save</button></div>
+</form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

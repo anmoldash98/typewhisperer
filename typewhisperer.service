@@ -1,0 +1,16 @@
+[Unit]
+Description=Typewhisperer microphone, controls and ring
+Wants=typewhisperer-ble.service
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/typewhisperer
+ExecStart=%h/dictation-venv/bin/python -u hardware.py
+Restart=always
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=6
+
+[Install]
+WantedBy=default.target

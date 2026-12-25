@@ -1,0 +1,16 @@
+#vocabCard{grid-column:1/-1;min-height:0}
+#vocabCard .title,.vocabTools,#vocabTerms,.vocabSwitch,.vocabTools label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vocabSwitch{cursor:pointer;font-weight:600;font-size:14px}
+#vocabOn{appearance:none;-webkit-appearance:none;border:0;width:40px;height:24px;background:#819089;cursor:pointer;border-radius:30px;padding:3px;margin:0}
+#vocabOn:before{display:block;content:"";background:white;width:18px;height:18px;border-radius:50%}
+#vocabOn:checked{background:var(--ink)}
+#vocabOn:checked:before{background:var(--lime);margin-left:auto}
+.vocabTools label{font-size:14px;color:var(--sub);gap:7px}
+#vocabTerms{margin:18px 0 12px;max-height:215px;overflow:auto}
+#vocabTerms button{max-width:100%;text-align:left;overflow-wrap:anywhere;border-radius:25px;padding:10px 15px}
+#vocabTerms svg{width:14px;flex-shrink:0}
+#vocabNote{color:var(--sub)}
+#deleteTerm,#termError{color:#943d2c}
+#deleteTerm{margin-right:auto;border:0}
+#termDialog .buttons{flex-wrap:wrap}
+@media(max-width:850px){#vocabCard{grid-row:2}#term{font-size:16px}#vocabTerms button{min-height:44px}}
